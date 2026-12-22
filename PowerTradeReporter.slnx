@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PowerTradeReporter.Console/PowerTradeReporter.Console.csproj" />
+    <Project Path="src/PowerTradeReporter.Worker/PowerTradeReporter.Worker.csproj" />
+    <Project Path="src/PowerTradingReporter.Core/PowerTradeReporter.Core.csproj" Id="f89135af-f8da-46a8-ba48-a59ed850bbf9" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/PowerTradeReporter.Test/PowerTradeReporter.Test.csproj" Id="f6e90016-2c71-4fd3-be25-9934445eb991" />
+  </Folder>
+</Solution>
