@@ -15,8 +15,7 @@ Dictionary<string, string> optionsMap = new Dictionary<string, string>(StringCom
 {
     ["-o"] = "Config:OutputPath", ["--outputPath"] = "Config:OutputPath",
     ["-i"] = "Config:IntervalMinutes", ["--intervalMinutes"] = "Config:IntervalMinutes",
-    ["-d"] = "Config:ExtractDelaySeconds", ["--delaySeconds"] = "Config:ExtractDelaySeconds",
-    ["-t"] = "Config:TimeZoneId", ["--timeZoneID"] = "Config:TimeZoneId",
+    ["-d"] = "Config:ExtractMaxDelaySeconds", ["--delaySecondsMax"] = "Config:ExtractMaxDelaySeconds",
     ["-m"] = "Config:MaxAttempts", ["--maxAttempts"] = "Config:MaxAttempts"
 };
 

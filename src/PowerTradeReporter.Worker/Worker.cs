@@ -16,7 +16,7 @@ public sealed class Worker(
     {
         PowerTradeReporterConfig config = configInterface;
 
-        logger.LogInformation("Worker started. IntervalMinutes={IntervalMinutes}, MaxConcurrent={MaxConcurrent}", config.IntervalMinutes, MaxConcurrentWorkers);
+        logger.LogInformation("Worker started. IntervalMinutes= {IntervalMinutes}, MaxConcurrent= {MaxConcurrent}", config.IntervalMinutes, MaxConcurrentWorkers);
 
         using PeriodicTimer timer = new PeriodicTimer(TimeSpan.FromMinutes(config.IntervalMinutes), timeProvider);
 
