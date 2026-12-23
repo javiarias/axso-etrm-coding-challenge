@@ -3,14 +3,16 @@ using Microsoft.Extensions.Logging;
 
 namespace PowerTradeReporter.Core.Trade;
 
+/// <summary>
+/// Implementation of ITradeProvider that retrieves trade data from the injected IPowerService.
+/// </summary>
 public sealed class TradeProvider : ITradeProvider
 {
     private readonly IPowerService _powerService;
     private readonly int _maxAttempts;
     private readonly double _maxDelaySeconds;
-    private readonly TimeSpan BaseRetryDelay;
     private readonly ILogger<TradeProvider> _logger;
-    private readonly TimeSpan Timeout;
+    private readonly TimeSpan _timeout;
 
     public TradeProvider(IPowerService powerService, int maxAttempts, double maxDelaySeconds, ILogger<TradeProvider> logger)
     {
@@ -19,7 +21,7 @@ public sealed class TradeProvider : ITradeProvider
         _maxDelaySeconds = maxDelaySeconds;
         _logger = logger;
 
-        Timeout = TimeSpan.FromSeconds(_maxDelaySeconds);
+        _timeout = TimeSpan.FromSeconds(_maxDelaySeconds);
     }
 
     public async Task<IReadOnlyList<PowerTrade>> GetTradesAsync(DateOnly tradeDate, CancellationToken cancellationToken)
@@ -30,7 +32,7 @@ public sealed class TradeProvider : ITradeProvider
         {
             try
             {
-                var trades = await _powerService.GetTradesAsync(dateTime).WaitAsync(Timeout, cancellationToken);
+                var trades = await _powerService.GetTradesAsync(dateTime).WaitAsync(_timeout, cancellationToken);
                 return trades.ToList();
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)

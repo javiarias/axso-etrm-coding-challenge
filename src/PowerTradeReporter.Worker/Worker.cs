@@ -1,21 +1,20 @@
-using Microsoft.Extensions.Options;
 using PowerTradeReporter.Core.Config;
 using PowerTradeReporter.Core.Trade;
 
-namespace PowerTradeReporter.Worker;
+namespace PowerTradeReporter.WorkerProgram;
 
 public sealed class Worker(
     TradeExtractor tradeExtractor,
-    IOptions<PowerTradeReporterConfig> configInterface,
+    PowerTradeReporterConfig configInterface,
     TimeProvider timeProvider,
     ILogger<Worker> logger) : BackgroundService
 {
     private static readonly TimeSpan WorkerRetryDelay = TimeSpan.FromSeconds(10);
-    private const int MaxConcurrentWorkers = 3;
+    public static readonly int MaxConcurrentWorkers = 4;
 
     protected override async Task ExecuteAsync(CancellationToken cancellationToken)
     {
-        PowerTradeReporterConfig config = configInterface.Value;
+        PowerTradeReporterConfig config = configInterface;
 
         logger.LogInformation("Worker started. IntervalMinutes={IntervalMinutes}, MaxConcurrent={MaxConcurrent}", config.IntervalMinutes, MaxConcurrentWorkers);
 

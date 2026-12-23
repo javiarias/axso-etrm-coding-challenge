@@ -3,6 +3,9 @@ using Microsoft.Extensions.Logging;
 
 namespace PowerTradeReporter.Core.Trade;
 
+/// <summary>
+/// Aggregates the data extracted by TradeExtractor into hourly positions and their total sum
+/// </summary>
 public sealed class TradeAggregator
 {
     private readonly TimeZoneInfo _timeZone;

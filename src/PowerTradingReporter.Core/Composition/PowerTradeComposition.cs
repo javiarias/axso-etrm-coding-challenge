@@ -6,6 +6,9 @@ using PowerTradeReporter.Core.CSV;
 
 namespace PowerTradeReporter.Core.Composition;
 
+/// <summary>
+/// Contains factory methods for creating instances of the core components of the PowerTradeReporter application, as well as a method for retrieving timezone information.
+/// </summary>
 public static class PowerTradeComposition
 {
     public static TimeZoneInfo GetTimeZone(string timeZoneId)

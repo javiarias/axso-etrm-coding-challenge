@@ -6,7 +6,7 @@ using PowerTradeReporter.Core.Composition;
 using PowerTradeReporter.Core.Config;
 using PowerTradeReporter.Core.CSV;
 using PowerTradeReporter.Core.Trade;
-using PowerTradeReporter.Worker;
+using PowerTradeReporter.WorkerProgram;
 using Serilog;
 using Serilog.Events;
 
@@ -20,7 +20,7 @@ Dictionary<string, string> optionsMap = new Dictionary<string, string>(StringCom
     ["-m"] = "Config:MaxAttempts", ["--maxAttempts"] = "Config:MaxAttempts"
 };
 
-const string outputTemplate = "[{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} {Level:u3}] {Message:lj} {Properties:j}{NewLine}{Exception}";
+const string outputTemplate = "[{Timestamp: yyyy-MM-dd HH:mm:ss.fff zzz} {Level: u3}] {Message: lj} {Properties: j}{NewLine}{Exception}";
 string logPath = Path.Combine(AppContext.BaseDirectory, "logs", "PowerTradeReport.log");
 
 Log.Logger = new LoggerConfiguration()
@@ -61,6 +61,8 @@ try
         throw new InvalidOperationException("Failed to load configuration from appsettings.json or command line arguments.");
     }
 
+    builder.Services.AddSingleton(options);
+
     builder.Services.AddSingleton(TimeProvider.System);
 
     builder.Services.AddSingleton<TradeAggregator>(sp =>
@@ -98,7 +100,7 @@ try
     host.Services.GetRequiredService<ILoggerFactory>()
         .CreateLogger("Startup")
         .LogInformation(
-            "Startup configuration. OutputPath={OutputPath}, IntervalMinutes={IntervalMinutes}, Timezone={Timezone}, MaxRetryAttempts={MaxRetryAttempts}, ExtractMaxDelaySeconds={ExtractMaxDelaySeconds}",
+            "Startup configuration is as follows: OutputPath= {OutputPath}, IntervalMinutes= {IntervalMinutes}, Timezone= {Timezone}, MaxRetryAttempts= {MaxRetryAttempts}, ExtractMaxDelaySeconds= {ExtractMaxDelaySeconds}",
             options.OutputPath, options.IntervalMinutes, options.Timezone, options.MaxRetryAttempts, options.ExtractMaxDelaySeconds);
 
     await host.RunAsync();

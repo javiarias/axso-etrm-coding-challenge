@@ -4,6 +4,9 @@ using System.Diagnostics;
 
 namespace PowerTradeReporter.Core.Trade;
 
+/// <summary>
+/// Extracts trade data from the injected ITradeProvider, sends it to TradeAggregator to aggregarte, and writes it to a CSV file using WriterCSV.
+/// </summary>
 public sealed class TradeExtractor
 {
     private readonly ITradeProvider _tradeService;

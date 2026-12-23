@@ -5,6 +5,9 @@ using System.Text;
 
 namespace PowerTradeReporter.Core.Config;
 
+/// <summary>
+/// Container for all the project's configuration settings
+/// </summary>
 public sealed class PowerTradeReporterConfig
 {
 

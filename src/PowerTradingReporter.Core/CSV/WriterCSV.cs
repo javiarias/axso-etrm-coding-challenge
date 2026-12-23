@@ -5,7 +5,11 @@ using System.Text;
 
 namespace PowerTradeReporter.Core.CSV;
 
-internal class WriterCSV : IWriterCSV
+
+/// <summary>
+/// Implementation of IWriterCSV that writes trade data into a CSV file
+/// </summary>
+public class WriterCSV : IWriterCSV
 {
     private const string CSVHeader = "Local Time,Volume";
 
@@ -17,17 +21,22 @@ internal class WriterCSV : IWriterCSV
     private readonly string _outputPath;
     private readonly ILogger<WriterCSV> _logger;
 
+    public static string GenerateFilename(DateTimeOffset extractTime)
+    {
+        return FormattableString.Invariant($"PowerPosition_{extractTime:yyyyMMdd_HHmm}.csv");
+    }
+
     public WriterCSV(string outputPath, ILogger<WriterCSV> logger)
     {
         _outputPath = outputPath;
         _logger = logger;
     }
 
-    public string Write(IReadOnlyList<HourlyPositionData> tradeData, DateTimeOffset extractTime)
+    public string Write(IReadOnlyList<HourlyPositionData> tradeData, DateTimeOffset extractTime, string? filepathOverwrite = null)
     {
-        string fullOutputPath = Path.GetFullPath(_outputPath);
+        string fullOutputPath = filepathOverwrite ?? Path.GetFullPath(_outputPath);
 
-        string filename = FormattableString.Invariant($"PowerPosition_{extractTime:yyyyMMdd_HHmm}.csv");
+        string filename = GenerateFilename(extractTime);
         string fullPath = Path.Combine(fullOutputPath, filename);
 
         // We make a temporary file to store data before transferring to the proper filepath, in case of any errors!

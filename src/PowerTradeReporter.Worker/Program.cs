@@ -2,7 +2,7 @@ using PowerTradeReporter.Core.Composition;
 using PowerTradeReporter.Core.Config;
 using PowerTradeReporter.Core.CSV;
 using PowerTradeReporter.Core.Trade;
-using PowerTradeReporter.Worker;
+using PowerTradeReporter.WorkerProgram;
 using Serilog;
 
 // This way we can configure everything through both the file and the CLI args
