@@ -17,7 +17,7 @@ Parameters come from the command line interface (prioritized) or `appsettings.js
 | `-o PATH` / `--outputPath PATH` | `Config:OutputPath` | Output folder for the app's generated logs and CSVs. A relative path is resolved against the executable's folder  |
 | `-i N` / `--intervalMinutes N` | `Config:IntervalMinutes` | Minutes between extracts (1–1440) |
 | `-d N` / `--delaySecondsMax N` | `Config:ExtractMaxDelaySeconds` | Maximum delay in seconds between extraction retries (0.0-60.0) |
-| `-m N` / `-maxAttempts` | `Config:MaxAttempts` | Maximum number of attempts to extract data before giving up |
+| `-m N` / `--maxAttempts` | `Config:MaxAttempts` | Maximum number of attempts to extract data before giving up |
 
 ## Layout
 
